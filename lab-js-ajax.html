@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab · JS & AJAX</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-wrapper">
+<div class="paper-sheet">
+
+  <div class="spiral-holes">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  </div>
+
+  <div class="paperclip"></div>
+
+  <header>
+    <div class="subject-tag">Desarrollo de Aplicaciones en Red &nbsp;·&nbsp; Laboratorio práctico</div>
+    <h1><span class="accent">JavaScript</span> &amp;<br><span class="accent2">AJAX</span></h1>
+    <p class="subtitle">Ejercicios de JS y peticiones AJAX asíncronas implementados de forma interactiva.</p>
+  </header>
+
+  <div class="stats-row">
+    <!-- Post-it 1: Notas Libres (Amarillo) -->
+    <div class="sticky sticky-y" id="note-1">
+      <div class="sticky-label" contenteditable="true" id="note-1-title" data-placeholder="Notas...">Notas</div>
+      <div class="sticky-body" contenteditable="true" id="note-1-body" data-placeholder="Haz clic aquí para escribir..."></div>
+    </div>
+
+    <!-- Post-it 2: Fecha y Hora (Azul) -->
+    <div class="sticky sticky-b" id="time-tracker">
+      <div class="sticky-label" id="time-label">Fecha y hora</div>
+      <div class="time-container">
+        <div class="date-display" id="current-date">28 de Mayo</div>
+        <div class="clock-display" id="current-clock">17:48</div>
+      </div>
+    </div>
+
+    <!-- Post-it 3: Tareas JS (Verde) -->
+    <div class="sticky sticky-g" id="js-todo-tracker">
+      <div class="sticky-label">Tareas JS</div>
+      <div class="todo-list">
+        <div class="todo-item">
+          <input type="checkbox" id="todo-js-1" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-js-txt-1" oninput="saveTodos()">EJ 01: Palíndromo</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="todo-js-2" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-js-txt-2" oninput="saveTodos()">EJ 02: Comparar números</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="todo-js-3" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-js-txt-3" oninput="saveTodos()">EJ 03: Vocales frase</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="todo-js-4" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-js-txt-4" oninput="saveTodos()">EJ 04: Frecuencia vocales</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post-it 4: Tareas AJAX (Morado) -->
+    <div class="sticky sticky-p" id="ajax-todo-tracker">
+      <div class="sticky-label">Tareas AJAX</div>
+      <div class="todo-list">
+        <div class="todo-item">
+          <input type="checkbox" id="todo-ajax-1" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-ajax-txt-1" oninput="saveTodos()">Petición URL GET</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="todo-ajax-2" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-ajax-txt-2" oninput="saveTodos()">Leer Cabeceras HTTP</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="todo-ajax-3" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-ajax-txt-3" oninput="saveTodos()">Código de Estado (200)</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="todo-ajax-4" onchange="saveTodos()">
+          <span class="todo-text" contenteditable="true" id="todo-ajax-txt-4" oninput="saveTodos()">Contenido de Respuesta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs-row">
+    <button class="tab-btn active" onclick="showTab('js', this)">JavaScript</button>
+    <button class="tab-btn" onclick="showTab('ajax', this)">AJAX</button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- JS SECTION -->
+    <div class="section active" id="section-js">
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-num">EJ 01</span>
+          <span class="ex-title">Detector de palíndromo</span>
+        </div>
+        <div class="input-row">
+          <input class="lab-input" id="palindromo-input" type="text" placeholder="Escribe una palabra o frase…" oninput="checkPalindromo()">
+        </div>
+        <div class="result-box" id="palindromo-result">Esperando entrada…</div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-num">EJ 02</span>
+          <span class="ex-title">Comparar dos números</span>
+        </div>
+        <div class="input-row">
+          <input class="lab-input" id="num1" type="number" placeholder="Primer número" style="text-align:center">
+          <input class="lab-input" id="num2" type="number" placeholder="Segundo número" style="text-align:center">
+          <button class="lab-btn" onclick="comparar()">Comparar</button>
+        </div>
+        <div id="comparar-result" style="display:none">
+          <div class="comparison-display">
+            <div class="num-box" id="box1">
+              <div class="lbl">Número A</div>
+              <div class="val" id="val1">—</div>
+            </div>
+            <div class="vs-sep">VS</div>
+            <div class="num-box" id="box2">
+              <div class="lbl">Número B</div>
+              <div class="val" id="val2">—</div>
+            </div>
+          </div>
+          <div class="result-box" id="mayor-result" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-num">EJ 03</span>
+          <span class="ex-title">Vocales que aparecen en una frase</span>
+        </div>
+        <div class="input-row">
+          <input class="lab-input" id="frase3" type="text" placeholder="Escribe una frase…" oninput="mostrarVocales()">
+        </div>
+        <div class="result-box" id="vocales-result" style="display:none"></div>
+        <div class="vowel-grid" id="vocales-chips"></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-num">EJ 04</span>
+          <span class="ex-title">Frecuencia de cada vocal</span>
+        </div>
+        <div class="input-row">
+          <input class="lab-input" id="frase4" type="text" placeholder="Escribe una frase…" oninput="contarVocales()">
+        </div>
+        <div class="vowel-grid" id="frecuencia-chips"></div>
+        <div class="result-box" id="frecuencia-result" style="margin-top:12px">Esperando texto…</div>
+      </div>
+
+    </div>
+
+    <!-- AJAX SECTION -->
+    <div class="section" id="section-ajax">
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-num ajax">AJAX</span>
+          <span class="ex-title">Petición de contenido por URL</span>
+        </div>
+
+        <div class="url-bar">
+          <input class="url-input" id="ajax-url" type="text" placeholder="https://…">
+          <button class="lab-btn" onclick="hacerPeticion()">Mostrar Contenidos</button>
+          <button class="lab-btn ghost" onclick="limpiarAjax()">Limpiar</button>
+        </div>
+
+        <div>
+          <div class="status-pill s-idle" id="status-badge">
+            <span class="sdot"></span>
+            <span id="status-text">No iniciada</span>
+          </div>
+        </div>
+
+        <div class="ajax-grid">
+          <div class="ajax-panel">
+            <div class="ajax-ph">
+              <span class="ajax-ph-dot" style="background:#2255cc"></span>
+              Cabeceras HTTP
+            </div>
+            <div class="ajax-pb" id="ajax-headers">Las cabeceras aparecerán aquí…</div>
+          </div>
+
+          <div class="ajax-panel">
+            <div class="ajax-ph">
+              <span class="ajax-ph-dot" style="background:#1a7a4a"></span>
+              Código de estado
+            </div>
+            <div class="ajax-pb" id="ajax-status-code">
+              <div class="code-display">
+                <div class="code-big" id="code-num">—</div>
+                <div class="code-txt" id="code-txt">Sin petición</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ajax-panel full-col">
+            <div class="ajax-ph">
+              <span class="ajax-ph-dot" style="background:#cc2233"></span>
+              Contenido de la respuesta
+            </div>
+            <div class="ajax-pb" id="ajax-content">El contenido descargado aparecerá aquí…</div>
+          </div>
+        </div>
+
+        <div class="warn-note">
+          [Nota] Las peticiones AJAX a URLs externas pueden bloquearse por CORS. Para pruebas, usa: https://jsonplaceholder.typicode.com/todos/1
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="paper-footer">
+    <span>JS & AJAX</span>
+    <span>Desarrollo de Aplicaciones en Red</span>
+  </div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
