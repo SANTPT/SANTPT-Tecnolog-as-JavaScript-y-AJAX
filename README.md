@@ -8,7 +8,7 @@ A continuación se muestra el árbol de directorios del proyecto:
 
 ```text
 Actividad 2 Tecnologías JavaScript y AJAX/
-├── lab-js-ajax.html   # Estructura e interfaz de usuario de la aplicación
+├── index.html         # Estructura e interfaz de usuario de la aplicación
 ├── script.js          # Lógica de procesamiento y peticiones AJAX (sin comentarios)
 └── styles.css         # Diseño visual, animaciones y diseño responsivo
 ```
